@@ -1,0 +1,1198 @@
+{
+  "schema": "drawing-audit-rules/1",
+  "version": "0.1",
+  "updated": "2026-12-25",
+  "note": "图样管理类规则：标题栏/明细栏字段、签署、版本、图号一致性，以及无国标依据的通用工程要求（source.type=practice）。要求栏为条款要点转写，非标准原文。",
+  "rules": [
+    {
+      "rule_id": "GB106091-04B",
+      "category": "图样管理",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "材料标记"
+      },
+      "title": "标题栏材料栏应填材料牌号与标准",
+      "requirement": "标题栏材料栏应填写材料牌号及其执行标准（如“45 GB/T 699”“H62 GB/T 4423”），不得留空或只写名称。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "text_present",
+        "params": {
+          "patterns": [
+            "GB/T",
+            "GB/T ",
+            "JB/T",
+            "CB/T"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补填材料牌号及执行标准。"
+    },
+    {
+      "rule_id": "GB106092-05B",
+      "category": "图样管理",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.2-2009",
+        "clause": "",
+        "anchor": "明细栏一致"
+      },
+      "title": "明细栏序号应与图样序号一致",
+      "requirement": "明细栏所列零部件的序号应与图样上标注的序号一一对应，不得多列、漏列。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "对照明细栏与图面序号逐项核"
+        }
+      },
+      "severity": "B",
+      "level": "confirmed",
+      "fix": "核对并修正明细栏与图面序号。"
+    },
+    {
+      "rule_id": "GB44584-27B",
+      "category": "图样管理",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "毛坯尺寸"
+      },
+      "title": "毛坯表面的尺寸应标注清楚",
+      "requirement": "毛坯（铸造、锻造等）表面尺寸应在尺寸后注明度号（如 53° 或 铸、锻标记），以区分加工面与毛坯面。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查毛坯面尺寸是否有标记"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补标毛坯度号。"
+    },
+    {
+      "rule_id": "GB14665-07B",
+      "category": "图样管理",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14665-2012",
+        "clause": "",
+        "anchor": "文字样式"
+      },
+      "title": "文字样式应使用规范字体",
+      "requirement": "CAD 文字样式应使用规范字体（如仿宋/黑体等），不得因字体缺失导致图上文字变乱码或方块。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查图中是否出现方块字/缺字"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "改用可用的规范字体或随图附带字体。"
+    },
+    {
+      "rule_id": "PRAC-01",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "图号一致性"
+      },
+      "title": "图样代号应与文件名/送审清单一致",
+      "requirement": "图纸文件名应与图样代号一致或能唯一对应（如“BRD8.211.046_零件名_E.pdf”），便于检索、版本控制与成套对应。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "doc_no_match",
+        "params": {
+          "compare": "标题栏图号 vs 文件名"
+        }
+      },
+      "severity": "C",
+      "level": "confirmed",
+      "fix": "统一命名规范；或在交付清单中登记“文件名-图号”对照。"
+    },
+    {
+      "rule_id": "PRAC-02",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "材料标注"
+      },
+      "title": "材料牌号及材料标准号应清楚标注",
+      "requirement": "材料应注明牌号及执行标准；进口或代用材料须注明依据或代用说明。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "text_present",
+        "params": {
+          "patterns": [
+            "材料",
+            "材质",
+            "GB/T",
+            "CB/T",
+            "JB/T",
+            "YB/T"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补齐材料牌号与标准号。"
+    },
+    {
+      "rule_id": "PRAC-03",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "材料状态"
+      },
+      "title": "材料供货状态/硬度状态必要时应注明",
+      "requirement": "对热处理状态有要求的材料（如 T6、调质、退火、硬态）应在材料栏或技术要求中注明。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看是否注供货状态/热处理状态"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补注材料状态或热处理要求。"
+    },
+    {
+      "rule_id": "PRAC-04",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "技术要求存在"
+      },
+      "title": "图样应有技术要求（或同置于文件）",
+      "requirement": "图样应有技术要求条目（编号排列），写明未注公差/粗糙度、热处理、表面处理、去柱等要求；单件简单图样至少应包括未注公差声明。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "text_present",
+        "params": {
+          "patterns": [
+            "技术要求"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "confirmed",
+      "fix": "补写技术要求。"
+    },
+    {
+      "rule_id": "PRAC-05",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "技术要求编号"
+      },
+      "title": "技术要求条目应顺序编号",
+      "requirement": "技术要求应逐条编号（1. 2. 3. …），编号连续、不重复、不跳号。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "技术要求",
+          "patterns": [
+            "^\\s*\\d+\\s*[、.．]"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按顺序重排编号。"
+    },
+    {
+      "rule_id": "PRAC-06",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "技术要求内容"
+      },
+      "title": "技术要求内容应明确可执行",
+      "requirement": "技术要求应写明确要求（如“未注公差按 GB/T 1804-m”），不得写模糊词（如“适当”“尽量”“不得有缺陷”），避免不可检验的描述。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "逐条读技术要求，找主观模糊词"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "改为可检定的量化要求。"
+    },
+    {
+      "rule_id": "PRAC-07",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "标准年代号"
+      },
+      "title": "技术要求引用的标准应为现行版并带年代号",
+      "requirement": "技术要求中引用的标准应注明标准号及年代号，且应为现行有效版本（如 GB/T 1804-2000，而非作废版本或简称）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "全图文字",
+          "patterns": [
+            "GB/T\\s?\\d+(\\.\\d+)?-\\d{4}"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "核对并更新为现行版标准号带年代号。"
+    },
+    {
+      "rule_id": "PRAC-08",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "标准写法"
+      },
+      "title": "标准号写法应规范（GB/T 后加空格）",
+      "requirement": "标准号应写作“GB/T ××××”，GB/T 与数字间留空，不得写作“GBT”“GB/ T”等。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "全图文字",
+          "forbidden": [
+            "\\bGBT\\b",
+            "GB/\\sT"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改为 GB/T 规范写法。"
+    },
+    {
+      "rule_id": "PRAC-09",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "单位一致"
+      },
+      "title": "全图单位应一致（mm）",
+      "requirement": "图样尺寸默认单位为 mm，不得在同一张图上混用 cm、英寸等；特殊单位应在图面声明。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "全图文字",
+          "forbidden": [
+            "\\bcm\\b",
+            "\\bmm\\b(?=\\s*[。，,])"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "统一单位为 mm 或在图面声明。"
+    },
+    {
+      "rule_id": "PRAC-10",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "比例与图幅匹配"
+      },
+      "title": "比例应与图幅、内容量相称",
+      "requirement": "比例应使内容在所选幅面内布局合理（既不过小看不清也不过大留大量空白）；A4 图样不应用 1:1 堆叠多视图。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "目测图面利用率与文字大小"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "调整比例或幅面。"
+    },
+    {
+      "rule_id": "PRAC-11",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "图面整洁"
+      },
+      "title": "图面不应有过大空白或拥挤",
+      "requirement": "视图布局应均匀，留有适当周边空白（不挤压图框），也不得出现大于半张图的空白区域。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看图面布局"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "重排视图或改幅面。"
+    },
+    {
+      "rule_id": "PRAC-12",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "名称一致"
+      },
+      "title": "图样名称应与零件/部件功能一致且与明细一致",
+      "requirement": "图样名称应准确反映零件类别（如“轴套”“手柄”），并与明细栏、送审清单一致，不得错字/掉字。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "对比名称与内容"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "修正名称。"
+    },
+    {
+      "rule_id": "PRAC-13",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "错别字"
+      },
+      "title": "图面文字、技术要求不得有错别字",
+      "requirement": "图样中汉字应无明显错别字/别字（如“直径”写作“直经”）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "通读图上文字与技术要求"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "修正错别字。"
+    },
+    {
+      "rule_id": "PRAC-14",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "受控标识"
+      },
+      "title": "受控/作废图样应有清晰标识",
+      "requirement": "图纸上应有版本/更改标识以区分受控版本；有手工改动处应升级版本并重签。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查受控标识与版本"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补受控标识或重发新版。"
+    },
+    {
+      "rule_id": "PRAC-15",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "手改痕迹"
+      },
+      "title": "图上不应有手工修改未升级的痕迹",
+      "requirement": "图面上不得有未走更改流程的手写/涂改痕迹（手工改尺寸、划线、涂改）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "扫图查找手写/涂改痕迹"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "走更改流程重发。"
+    },
+    {
+      "rule_id": "PRAC-16",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "版本与更改对应"
+      },
+      "title": "版本号升级应与更改区记录对应",
+      "requirement": "版本号/标记应随更改升级，并与更改区记录一致；不得改图不升版或升版无更改记录。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "对照更改区与版本标识"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "统一版本与更改记录。"
+    },
+    {
+      "rule_id": "PRAC-17",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "日期一致"
+      },
+      "title": "签署日期应在合理时间范围内",
+      "requirement": "签署日期应为本版设计/审核日期，且不应晚于交付日期或互相倒置（审核早于设计等）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "比对日期与流程"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "核对并修正日期。"
+    },
+    {
+      "rule_id": "PRAC-18",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "页次与总张"
+      },
+      "title": "多张图应注页次且与总张数一致",
+      "requirement": "成套图纸中每张应填写页次；共×张应与实际张数一致。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "核对页次与总张"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补齐页次并核对总张数。"
+    },
+    {
+      "rule_id": "PRAC-19",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "共享基准一致"
+      },
+      "title": "多个视图共享的基准/尺寸应一致",
+      "requirement": "同一零件在不同视图中的同一尺寸/基准应一致，不得上下视图尺寸不一致。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "与尺寸链交叉核对"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "核对并修正不一致的尺寸。"
+    },
+    {
+      "rule_id": "PRAC-20",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "尺寸与图面内容相符"
+      },
+      "title": "标注尺寸应与图形几何相符",
+      "requirement": "标注尺寸应与绘制图形比例一致（可缩放反推验证），不得标注值与图形不符。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "抽查比例关系"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "修正图形或尺寸。"
+    },
+    {
+      "rule_id": "PRAC-21",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "视图残缺"
+      },
+      "title": "零件外形应完整表达，无漏画轮廓",
+      "requirement": "零件轮廓应完整封闭，不得漏画轮廓线、少画倒角或圆角。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "通读轮廓是否闭合"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补画遗漏轮廓。"
+    },
+    {
+      "rule_id": "PRAC-22",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "孔/槽数量"
+      },
+      "title": "孔、槽类要素的数量与标注一致",
+      "requirement": "多个相同孔/槽应有总数标注（如“6×φ8 均布”）或清楚可数，不得只画不注或数量与标注不符。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "数孔/槽与标注数量"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补数量标注或修正。"
+    },
+    {
+      "rule_id": "PRAC-23",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "中心线齐全"
+      },
+      "title": "圆/孔/对称结构应有中心线",
+      "requirement": "圆、圆弧、孔、对称结构应画出中心线/对称中心线，且大于 1/2 圆时注直径。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查中心线是否遗漏"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补中心线。"
+    },
+    {
+      "rule_id": "PRAC-24",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "不必要的虚线"
+      },
+      "title": "无空间感表达时可省略虚线",
+      "requirement": "不可见轮廓线在不影响表达时可不画虚线，简化视图；必须画时用细虚线。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查虚线是否过多或多余"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "删多余虚线或改用剖视表达。"
+    },
+    {
+      "rule_id": "PRAC-25",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "剖视与视图对应"
+      },
+      "title": "剖视/断面应与主视图对应一致",
+      "requirement": "剖视图的轮廓应与主视图相应位置一致，剖切位置与方向清晰。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "对照剖视与主视图"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "核对并修正剖视。"
+    },
+    {
+      "rule_id": "PRAC-26",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "毛刺与锐边"
+      },
+      "title": "有去毛刺/倒钝要求应在技术要求中说明",
+      "requirement": "零件对毛刺、锐边有要求时，应在技术要求中明确规定（去毛刺、锐边倒钝 C×等）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查技术要求是否有去毛刺要求"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补去毛刺/倒钝要求。"
+    },
+    {
+      "rule_id": "PRAC-27",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "表面处理"
+      },
+      "title": "有表面处理/热处理时应注明工艺与厚度",
+      "requirement": "对表面处理、热处理有要求时，应在技术要求中注明工艺方法、膜厚/硬度范围等可检验参数。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看是否需要并注明"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补注表面处理/热处理要求。"
+    },
+    {
+      "rule_id": "PRAC-28",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "涉及环保/禁限用"
+      },
+      "title": "法规/禁限用物质要求应引用受控文件",
+      "requirement": "对 RoHS/REACH 等环保法规有要求的零件，应在技术要求中引用受控文件编号，不得只写模糊字样。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "text_present",
+        "params": {
+          "patterns": [
+            "RoHS",
+            "REACH"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补引用受控文件编号。"
+    },
+    {
+      "rule_id": "PRAC-29",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "引用文件版本"
+      },
+      "title": "内部引用文件应有受控文件号",
+      "requirement": "技术要求中引用企业/行业文件时应写明受控文件号（如“符合×××作业标准”）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查引用文件是否有编号"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补写受控文件号。"
+    },
+    {
+      "rule_id": "PRAC-30",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "特殊特性标识"
+      },
+      "title": "关键特性应标识（如重要度/特殊特性符号）",
+      "requirement": "顾客或内控要求标注的关键/重要特性，应在图面上用规定符号标识，便于后续检验。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查是否有特性标识"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补特殊特性标识。"
+    },
+    {
+      "rule_id": "PRAC-31",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "图框完整"
+      },
+      "title": "图框、分区、标题栏不应被内容遮挡",
+      "requirement": "图样内容不得覆盖图框、标题栏、分区代号及更改区。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查是否有图元压到标题栏"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "调整图面避免遮挡。"
+    },
+    {
+      "rule_id": "PRAC-32",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "字体缺失"
+      },
+      "title": "应避免依赖外部字体导致乱码",
+      "requirement": "图中使用的字体应能正常显示（不出现方块字）；必要时使用通用字体或随图附带字体。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看文字是否显示异常"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改用通用字体或附带字体。"
+    },
+    {
+      "rule_id": "PRAC-33",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "图纸方向"
+      },
+      "title": "图纸方向应与标题栏一致",
+      "requirement": "图纸的阅读方向应与标题栏方向一致（标题栏位于右下角）；不得出现倒置、旋转 180° 的图面内容。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "目视查看标题栏与图面方向"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "统一出图方向。"
+    },
+    {
+      "rule_id": "PRAC-34",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "明细数量一致"
+      },
+      "title": "明细栏数量应与图面标注一致",
+      "requirement": "明细栏中零部件的数量应与图面标注及序号数量一致；同一零件多处标注时不应重复计数。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "逐项核对明细栏数量与图面"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "核对并修正数量。"
+    },
+    {
+      "rule_id": "PRAC-35",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "要求与标注一致"
+      },
+      "title": "技术要求与图面标注不得相互矛盾",
+      "requirement": "技术要求中写明的要求（未注公差、未注粗糙度、热处理等）不得与图面标注冲突（如技术要求写全部 3.2、局部又标 0.8 而未说明）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "通读技术要求与图面数值比对"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "统一矛盾项，保留一处有效要求。"
+    },
+    {
+      "rule_id": "PRAC-36",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "加工面标注覆盖"
+      },
+      "title": "加工面应可完整标注，无漏标特征",
+      "requirement": "需加工的尺寸、孔、槽、螺纹、倒角、圆角等特征应均有相应尺寸或由标准未注公差说明；不得存在“装配后确定”之外的漏标。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "按特征清单逐个核对是否已标注"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补标漏注尺寸或明确可不注。"
+    },
+    {
+      "rule_id": "PRAC-37",
+      "category": "图样管理",
+      "source": {
+        "type": "practice",
+        "std": "",
+        "clause": "",
+        "anchor": "基准一致"
+      },
+      "title": "尺寸、几何公差基准应为同一基准体系",
+      "requirement": "尺寸标注的度基准与几何公差的基准符号应相互对应；不得出现基准未在图上标注却被引用的情形。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "核基准字母是否在图上有对应基准符号"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补齐基准符号或修正引用。"
+    },
+    {
+      "rule_id": "GB106091-08B",
+      "category": "图样管理",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "图号栏"
+      },
+      "title": "标题栏应有图样代号（图号）栏",
+      "requirement": "标题栏应设图样代号栏并填写完整代号，不得空缺或与文件名不一致。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "title_field",
+        "params": {
+          "required": [
+            "图号"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "confirmed",
+      "fix": "补填图样代号。"
+    },
+    {
+      "rule_id": "GB106091-09B",
+      "category": "图样管理",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "版本栏"
+      },
+      "title": "标题栏应有版本/标记栏",
+      "requirement": "标题栏应设版本（版次/标记）栏并填写当前版本，与更改区的标记对应。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "title_field",
+        "params": {
+          "required": [
+            "版本"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "confirmed",
+      "fix": "补填版本/标记。"
+    },
+    {
+      "rule_id": "GB106091-10B",
+      "category": "图样管理",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "页次栏"
+      },
+      "title": "标题栏应有页次（共×张 第×张）",
+      "requirement": "多张组成的图样应填共×张、第×张；单张图样也宜填写。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "title_field",
+        "params": {
+          "required": [
+            "页次"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "confirmed",
+      "fix": "补填页次。"
+    },
+    {
+      "rule_id": "GB106091-11B",
+      "category": "图样管理",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "重量栏"
+      },
+      "title": "标题栏应有重量栏",
+      "requirement": "标题栏应设重量栏并填写（kg）；无要求时可填“/”。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "title_field",
+        "params": {
+          "required": [
+            "重量"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "confirmed",
+      "fix": "补填重量或注“/”。"
+    },
+    {
+      "rule_id": "GB106091-12B",
+      "category": "图样管理",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "签署日期"
+      },
+      "title": "签署栏应含日期",
+      "requirement": "签署栏除签名外应有日期，日期应为签署当日。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "sign_field",
+        "params": {
+          "required_sign": [
+            "日期"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "confirmed",
+      "fix": "补填签署日期。"
+    }
+  ]
+}

@@ -1,0 +1,1547 @@
+{
+  "schema": "drawing-audit-rules/1",
+  "version": "0.1",
+  "updated": "2026-12-25",
+  "note": "图面要素类规则：幅面/图框、比例、字体、图线、CAD 制图规则、投影法、视图/剖视、标题栏、明细栏。要求栏为条款要点转写，非标准原文。",
+  "rules": [
+    {
+      "rule_id": "GB14689-01",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14689-2008",
+        "clause": "",
+        "anchor": "幅面"
+      },
+      "title": "图幅应为标准基本幅面 A0～A4",
+      "requirement": "图纸幅面应取自标准基本幅面：A0 841×1189、A1 594×841、A2 420×594、A3 297×420、A4 210×297（mm）；不得使用非标准幅面出图。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "sheet_size",
+        "params": {
+          "allowed_mm": [
+            [
+              1189,
+              841
+            ],
+            [
+              841,
+              594
+            ],
+            [
+              594,
+              420
+            ],
+            [
+              420,
+              297
+            ],
+            [
+              297,
+              210
+            ]
+          ],
+          "tolerance_mm": 3
+        }
+      },
+      "severity": "B",
+      "level": "confirmed",
+      "fix": "改用标准幅面；若为加长幅面，按 GB14689-08 处理。"
+    },
+    {
+      "rule_id": "GB14689-02",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14689-2008",
+        "clause": "",
+        "anchor": "留边"
+      },
+      "title": "图框至纸边的留边尺寸应符合规定",
+      "requirement": "图框至纸边应留出装订边 a 与非装订边 c，数值按标准规定的留边表选取；A4 幅面可不用装订边。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "frame_margin",
+        "params": {
+          "binding_mm": 25,
+          "non_binding_mm": [
+            5,
+            10
+          ],
+          "tolerance_mm": 2
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "按标准留边值重画图框；自制图幅须在企业制图规定中明确。"
+    },
+    {
+      "rule_id": "GB14689-03",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14689-2008",
+        "clause": "",
+        "anchor": "图框线"
+      },
+      "title": "图框线应用粗实线绘制，线宽按幅面选取",
+      "requirement": "图框线应用粗实线绘制，其线宽按幅面大小由标准规定选取，且与图样中粗实线线宽一致。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "读数图框线宽并与图样粗实线比对"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "图框线改为粗实线，线宽与粗实线统一。"
+    },
+    {
+      "rule_id": "GB14689-04",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14689-2008",
+        "clause": "",
+        "anchor": "对中符号"
+      },
+      "title": "幅面周边宜绘制对中符号",
+      "requirement": "对中符号画在纸边界的中部，用粗实线从纸边界伸入图框内，伸入长度按标准规定（约 5 mm）；符号线不得跨越图样。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查图框四边中点是否有对中符号"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "在纸边界中部补对对中符号。"
+    },
+    {
+      "rule_id": "GB14689-05",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14689-2008",
+        "clause": "",
+        "anchor": "分区"
+      },
+      "title": "幅面较大时应有分区符号",
+      "requirement": "图纸幅面按标准划有分区（分区格数按幅面大小规定），沿图框边用细实线标注分区代号（字母、数字），便于检索定位。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查图框边是否有分区代号"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按幅面规定补分区快线及分区代号。"
+    },
+    {
+      "rule_id": "GB14689-06",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14689-2008",
+        "clause": "",
+        "anchor": "装订边"
+      },
+      "title": "装订边应位于图样左侧",
+      "requirement": "有装订边的图样，装订边（a）应置于图样左侧；无装订边时四周留边相等。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看左侧留边是否宽于其余三边"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "修正图框位置，使装订边在左侧。"
+    },
+    {
+      "rule_id": "GB14689-07",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14689-2008",
+        "clause": "",
+        "anchor": "幅面方向"
+      },
+      "title": "图纸方向应符合规定",
+      "requirement": "A0～A3 幅面一般横放（长边水平）；A4 幅面一般竖放（长边垂首）；标题栏应位于读图方向的右下角。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "sheet_size",
+        "params": {
+          "mode": "orientation",
+          "expect": {
+            "A0": "L",
+            "A1": "L",
+            "A2": "L",
+            "A3": "L",
+            "A4": "P"
+          }
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准方向重新出图或确认企业约定。"
+    },
+    {
+      "rule_id": "GB14689-08",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14689-2008",
+        "clause": "",
+        "anchor": "加长幅面"
+      },
+      "title": "加长幅面应按标准规定选用并注明",
+      "requirement": "基本幅面尺寸不够用时，可选用标准规定的加长幅面（加长度以基本幅面短边边长的整敷倍增加）；加长幅面应在标题栏幅面代号处注明。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查标题栏幅面代号是否为标准加长幅面（如 A3×3）"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改用标准加长幅面并在标题栏注明代号。"
+    },
+    {
+      "rule_id": "GB14690-01",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14690-1993",
+        "clause": "",
+        "anchor": "比例系列"
+      },
+      "title": "比例应选用标准比例系列",
+      "requirement": "比例应优先选用优先系列（1:1、1:2、1:5、1:10、1:20、1:50、1:100…及 2:1、5:1、10:1 等），必要时可用允许系列；不应用的比值应调整。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "ratio_series",
+        "params": {
+          "source_field": "标题栏比例",
+          "allowed": [
+            "1:1",
+            "1:2",
+            "1:5",
+            "1:10",
+            "1:20",
+            "1:50",
+            "1:100",
+            "1:200",
+            "1:500",
+            "2:1",
+            "5:1",
+            "10:1",
+            "20:1",
+            "50:1",
+            "1:1.5",
+            "1:2.5",
+            "1:3",
+            "1:4",
+            "1:6",
+            "1:15",
+            "1:25",
+            "1:30",
+            "1:40",
+            "1:60"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改用标准比例系列中的比值。"
+    },
+    {
+      "rule_id": "GB14690-02",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14690-1993",
+        "clause": "",
+        "anchor": "比例标注"
+      },
+      "title": "比例应标注在标题栏“比例”栏内",
+      "requirement": "图样比例应标注在标题栏内规定的比例栏，不得只写在图样空白处。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标题栏",
+          "patterns": [
+            "\\d+\\s*:\\s*\\d+"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "confirmed",
+      "fix": "把比例填写到标题栏比例栏，格式为 x:y。"
+    },
+    {
+      "rule_id": "GB14690-03",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14690-1993",
+        "clause": "",
+        "anchor": "局部比例"
+      },
+      "title": "视图/详图采用不同比例时应注明",
+      "requirement": "当某视图、剖视、剖面或局部放大图与主图样比例不同时，应在该图形名称的右侧或下方标注比例（如 A 1:2）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "找是否有与主图比例不同的局部图形但未注比例"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "在局部图形名称旁标注其比例。"
+    },
+    {
+      "rule_id": "GB14691-01",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14691-1993",
+        "clause": "",
+        "anchor": "字高系列"
+      },
+      "title": "字高应取标准字高系列",
+      "requirement": "字体的号数（字高 h）应取 1.8、2.5、3.5、5、7、10、14、20 mm 系列，不得使用非标准字高（如 3.0、4.0）。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "text_height",
+        "params": {
+          "series_mm": [
+            1.8,
+            2.5,
+            3.5,
+            5,
+            7,
+            10,
+            14,
+            20
+          ],
+          "tolerance_mm": 0.05
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "统一改为标准字高。"
+    },
+    {
+      "rule_id": "GB14691-02",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14691-1993",
+        "clause": "",
+        "anchor": "汉字字高"
+      },
+      "title": "图样中汉字字高一般不小于 3.5 mm",
+      "requirement": "图样中汉字字体的高度 h 不应小于 3.5 mm（标题栏等特殊位置要求另论）。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "text_height",
+        "params": {
+          "min_mm": 3.5,
+          "charset": "汉字"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "把过小的汉字字高改为 3.5 mm 及以上。"
+    },
+    {
+      "rule_id": "GB14691-03",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14691-1993",
+        "clause": "",
+        "anchor": "字母数字字高"
+      },
+      "title": "字母与数字字高不小于 2.5 mm",
+      "requirement": "图样中字母与数字的字体高度 h 不应小于 2.5 mm。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "text_height",
+        "params": {
+          "min_mm": 2.5,
+          "charset": "alnum"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "把过小的字母/数字字高改为 2.5 mm 及以上。"
+    },
+    {
+      "rule_id": "GB14691-04",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14691-1993",
+        "clause": "",
+        "anchor": "字体字形"
+      },
+      "title": "汉字应用长仿宋体",
+      "requirement": "汉字应采用长仿宋体（或标准允许的等价字体），不得使用其他装饰字体。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "目视确认汉字字体"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改为长仿宋字体。"
+    },
+    {
+      "rule_id": "GB14691-05",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14691-1993",
+        "clause": "",
+        "anchor": "汉字宽高比"
+      },
+      "title": "长仿宋体的字宽约为字高的 0.7 倍",
+      "requirement": "长仿宋体汉字的字宽约为字高的 0.7 倍，字形窄长。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "目视字宽与字高的比例"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改用标准长仿宋字体样式。"
+    },
+    {
+      "rule_id": "GB14691-06",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14691-1993",
+        "clause": "",
+        "anchor": "字母字形"
+      },
+      "title": "字母与数字可用斜体或直体，但同类应统一",
+      "requirement": "字母与数字一般用斜体（与水平成 75° ）或直体，同一图样中应统一。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看字母数字是否混用斜体直体"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "统一样式为全部斜体或全部直体。"
+    },
+    {
+      "rule_id": "GB14691-07",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14691-1993",
+        "clause": "",
+        "anchor": "字高统一"
+      },
+      "title": "同一幅面中同类文字字高应统一",
+      "requirement": "同一图样中，同一用途的尺寸数字、技术要求正文等应使用统一字高（标题栏中的图样名称可大一号）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "比对同类文字的字高"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "统一同类文字字高。"
+    },
+    {
+      "rule_id": "GB44574-01",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.4-2002",
+        "clause": "",
+        "anchor": "线宽组"
+      },
+      "title": "线宽应取自标准线宽组",
+      "requirement": "图线线宽应从标准系列中选取（0.13/0.18/0.25/0.35/0.5/0.7/1.0/1.4/2.0 mm 等），同一张图样内应使用同一线宽组。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "layer_lineweight",
+        "params": {
+          "series_mm": [
+            0.13,
+            0.18,
+            0.25,
+            0.35,
+            0.5,
+            0.7,
+            1.0,
+            1.4,
+            2.0
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "把图层线宽改为标准线宽组中的值。"
+    },
+    {
+      "rule_id": "GB44574-02",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.4-2002",
+        "clause": "",
+        "anchor": "粗细线比例"
+      },
+      "title": "粗线与细线的宽度比约为 2:1",
+      "requirement": "同一图样中粗实线与细实线的宽度比约为 2:1（如 0.5:0.25、0.7:0.35）。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "layer_lineweight",
+        "params": {
+          "ratio": 2.0
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "调整图层线宽，使粗:细≈2:1。"
+    },
+    {
+      "rule_id": "GB44574-03",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.4-2002",
+        "clause": "",
+        "anchor": "线型"
+      },
+      "title": "图线线型应使用标准线型",
+      "requirement": "常用线型为：粗实线、细实线、波浪线、双折线、虚线、细点画线、粗点画线、双点画线；自定义线型应与标准线型含义一致。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "layer_linetype",
+        "params": {
+          "allowed": [
+            "Continuous",
+            "DASHED",
+            "CENTER",
+            "PHANTOM",
+            "DASHDOT",
+            "HIDDEN",
+            "DOT"
+          ],
+          "note": "同义线型按线型枚样名白名单收拢"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准线型重设图层线型。"
+    },
+    {
+      "rule_id": "GB44574-04",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.4-2002",
+        "clause": "",
+        "anchor": "线宽一致"
+      },
+      "title": "同类图线的线宽应一致",
+      "requirement": "同一图样中，同一类图线的宽度应相同（如所有可见轮廓线均为粗实线且线宽一致）。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "layer_lineweight",
+        "params": {
+          "detect_outliers": true
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "统一同类图线的线宽。"
+    },
+    {
+      "rule_id": "GB44574-05",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.4-2002",
+        "clause": "",
+        "anchor": "虚线比例"
+      },
+      "title": "虚线、点画线的线段长度与间隔应与图幅相称",
+      "requirement": "虚线与点画线的线段长度、间隔应按幅面大小选取，一般虚线线段 4～6 mm、间隔约 1 mm；点画线长段 15～20 mm、间隔 2～3 mm（小图纸取小值）。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "目视线型比例是否与图幅匹配"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "调整线型比例（LTSCALE）至与图幅匹配。"
+    },
+    {
+      "rule_id": "GB44574-06",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.4-2002",
+        "clause": "",
+        "anchor": "点画线超出轮廓"
+      },
+      "title": "中心线/对称线应超出轮廓线外 3～5 mm",
+      "requirement": "圆、圆弧、对称图形的中心线（细点画线）应超出轮廓线或对称轴线外 3～5 mm，首尾应为长段。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查看中心线两端是否超出轮廓"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "把中心线两端延伸到轮廓外 3～5 mm，首尾为长段。"
+    },
+    {
+      "rule_id": "GB44574-07",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.4-2002",
+        "clause": "",
+        "anchor": "图线相交"
+      },
+      "title": "图线与文字、尺寸数字不应重叠",
+      "requirement": "图线不得穿过尺寸数字或文字；不可避免时，应断开图线（波浪线）或调整位置。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "扫图看有无图线穿字"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "移开文字/尺寸数字或断开图线。"
+    },
+    {
+      "rule_id": "GB44574-08",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.4-2002",
+        "clause": "",
+        "anchor": "重合顺序"
+      },
+      "title": "多种图线重合时的优先顺序",
+      "requirement": "当多种图线重合时，应按下列顺序绘制：可见轮廓线→不可见轮廓线→尺寸线→中心线/对称线→剖切线→其他。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查重合处即将哪种图线被误用"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按优先顺序处理重合图线。"
+    },
+    {
+      "rule_id": "GB14665-01",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14665-2012",
+        "clause": "",
+        "anchor": "图层设置"
+      },
+      "title": "图层应按用途/线型分类设置",
+      "requirement": "CAD 图样应按线型或用途分图层绘制（如轮廓线、剖面线、尺寸标注、文字、中心线、虚线、图框标题栏），不同线型不得堆在同一图层。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "layer_standard",
+        "params": {
+          "expected": [
+            "图框",
+            "标题栏",
+            "轮廓",
+            "中心线",
+            "虚线",
+            "剖面",
+            "尺寸",
+            "文字"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按用途分图层，或把实身对象改到对应图层。"
+    },
+    {
+      "rule_id": "GB14665-02",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14665-2012",
+        "clause": "",
+        "anchor": "颜色与线宽"
+      },
+      "title": "图层颜色与线宽应按 CAD 规则设置",
+      "requirement": "各图层的颜色、线型、线宽应按标准规定设置（如同一颜色对应同一线宽、线型），不得随意指定。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "layer_standard",
+        "params": {
+          "report": "逐图层列出 name/color/linetype/lineweight"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按 CAD 制图规则重设图层颜色线宽。"
+    },
+    {
+      "rule_id": "GB14665-03",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14665-2012",
+        "clause": "",
+        "anchor": "字高选择"
+      },
+      "title": "CAD 字高应按规则选择",
+      "requirement": "CAD 图中文字字高应选用规定的字高系列，并与图幅、比例匹配（常用 2.5、3.5、5 mm）。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "text_height",
+        "params": {
+          "series_mm": [
+            1.8,
+            2.5,
+            3.5,
+            5,
+            7,
+            10,
+            14,
+            20
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改用规定字高系列。"
+    },
+    {
+      "rule_id": "GB14665-04",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14665-2012",
+        "clause": "",
+        "anchor": "绘图比例"
+      },
+      "title": "模型空间按 1:1 绘制",
+      "requirement": "模型空间中图样应按 1:1 比例绘制（实物尺寸真实），输出时再通过布局或打印比例缩放。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "问问是否存在缩放实体画图的情况（看 DIMLFAC 等）"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改为 1:1 绘制，输出比例另设。"
+    },
+    {
+      "rule_id": "GB14665-05",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14665-2012",
+        "clause": "",
+        "anchor": "0 层使用"
+      },
+      "title": "不得在 0 层上绘制图形对象",
+      "requirement": "0 层和 Defpoints 层不得用于绘制图形实体；图框对象应在对应图层。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "layer_standard",
+        "params": {
+          "forbidden_layers": [
+            "0",
+            "Defpoints"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "把 0 层/Defpoints 上的实体移到对应图层。"
+    },
+    {
+      "rule_id": "GB14665-06",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14665-2012",
+        "clause": "",
+        "anchor": "样式统一"
+      },
+      "title": "文字样式与标注样式应统一",
+      "requirement": "图样中标注样式、文字样式应保持统一，不得多套样式中混用不同字高/箭头/精度。",
+      "applies": [
+        "dxf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "列出样式名与数量检查是否混乱"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "合并或重设标注样式，统一参数。"
+    },
+    {
+      "rule_id": "GB14692-01",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14692-2008",
+        "clause": "",
+        "anchor": "投影法标注"
+      },
+      "title": "应有投影法标记",
+      "requirement": "图样应按第一角法或第三角法绘制并在标题栏附近标明投影法（用投影法标识符号或文字）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "text_present",
+        "params": {
+          "patterns": [
+            "第一角",
+            "第三角",
+            "投影法"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "在标题栏附近加注投影法标记。"
+    },
+    {
+      "rule_id": "GB14692-02",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 14692-2008",
+        "clause": "",
+        "anchor": "投影法一致"
+      },
+      "title": "同一张图样中投影法应一致",
+      "requirement": "同一张图样不得混用两种投影法；不同视图间应保持投影关系。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查各视图间投影关系是否一致"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "统一为同一种投影法并修正视图。"
+    },
+    {
+      "rule_id": "GB44581-01",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.1-2002",
+        "clause": "",
+        "anchor": "向视图"
+      },
+      "title": "向视图应标注名称与方向",
+      "requirement": "向视图应标注名称（如“A 向”），并向视图主持方向箭头；局部视图应标注字母。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查有方向箭头/字母的视图是否注名称"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准补注视图名称与方向。"
+    },
+    {
+      "rule_id": "GB44581-02",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.1-2002",
+        "clause": "",
+        "anchor": "局部视图"
+      },
+      "title": "局部视图应用波浪线或双折线分界",
+      "requirement": "局部视图用波浪线或双折线分界，波浪线不得与其它图线重合；局部视图一般不注比例时不得大于原图。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查局部图的分界线画法"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准修修分界线。"
+    },
+    {
+      "rule_id": "GB44581-03",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.1-2002",
+        "clause": "",
+        "anchor": "视图配置"
+      },
+      "title": "视图应按投影关系配置，否则应标注",
+      "requirement": "各基本视图应按投影关系配置；若不按投影关系配置，应在视图上方标注方向或名称。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查视图摆放位置与标注"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按投影关系重排或补注标注。"
+    },
+    {
+      "rule_id": "GB17451-01",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 17451-1998",
+        "clause": "",
+        "anchor": "视图选择"
+      },
+      "title": "视图数量与配置应能以最少视图完整表达外形",
+      "requirement": "应选用最少量的视图完整清晰地表达机件各部分的形状与尺寸，优先采用基本视图。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "人工评估视图是否冗余/不足"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补充/精简视图。"
+    },
+    {
+      "rule_id": "GB44586-01",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.6-2002",
+        "clause": "",
+        "anchor": "剖视标注"
+      },
+      "title": "剖视图应标注剖切符号与名称",
+      "requirement": "剖视图应标注剖面区域代号（如 A-A）与剖切符号（剖切位置线、投射方向箭头、字母）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "全图文字",
+          "patterns": [
+            "[A-Z]\\s*[-–]\\s*[A-Z]"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补注剖切符号及剖视图名称。"
+    },
+    {
+      "rule_id": "GB44586-02",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.6-2002",
+        "clause": "",
+        "anchor": "剖切符号"
+      },
+      "title": "剖切符号应用粗短实线绘制",
+      "requirement": "剖切符号由剖切位置线（粗短实线，长约 5～10 mm）与投射方向线（箭头或粗短实线）及字母组成，不应与轮廓线重合。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查剖切符号画法"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "按标准重画剖切符号。"
+    },
+    {
+      "rule_id": "GB44586-03",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.6-2002",
+        "clause": "",
+        "anchor": "剖面线方向"
+      },
+      "title": "剖面线应为 45° 细实线，方向间隔一致",
+      "requirement": "金属材料的剖面区域用 45° 细实线绘制，同一机件各剖面区域剖面线的方向与间隔应一致；相邻机件剖面线应方向相反或间隔不同。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看剖面线角度、间隔、方向"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "统一剖面线角度与间隔，区分相邻零件。"
+    },
+    {
+      "rule_id": "GB44575-01",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.5-2013",
+        "clause": "",
+        "anchor": "剖面符号"
+      },
+      "title": "不同材料应用规定的剖面符号",
+      "requirement": "剖面区域应按材料类别选用标准规定的剖面符号（金属、非金属、玻璃等）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "核材料与剖面符号是否对应"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改用规定剖面符号。"
+    },
+    {
+      "rule_id": "GB44575-02",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.5-2013",
+        "clause": "",
+        "anchor": "肋板剖面"
+      },
+      "title": "肋板、轮辐等纵向剖切时不画剖面线",
+      "requirement": "当剖切面通过肋板、轮辐等的纵向对称平面时，这些结构不画剖面线，而用粗实线与相邻部分分开。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查肋板/轮辐处是否误画剖面线"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准取消纵向剖切肋板的剖面线。"
+    },
+    {
+      "rule_id": "GB44575-03",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.5-2013",
+        "clause": "",
+        "anchor": "相邻件剖面"
+      },
+      "title": "相邻零件的剖面线应能区分",
+      "requirement": "相邻接的两零件剖面线应方向相反或间隔不同，以区分零件边界。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查相邻零件剖面线是否同向同距"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "调整相邻零件剖面线方向/间隔。"
+    },
+    {
+      "rule_id": "GB44575-04",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.5-2013",
+        "clause": "",
+        "anchor": "剖面线间距"
+      },
+      "title": "剖面线应均匀分布",
+      "requirement": "剖面线应画成间隔均匀的平行细实线，间隔按图面大小选取（一般 1～5 mm），不得过密或过疏。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "目视剖面线间隔"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "调整剖面线间隔均匀。"
+    },
+    {
+      "rule_id": "GB106091-01",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "标题栏字段"
+      },
+      "title": "标题栏必填字段应齐全",
+      "requirement": "标题栏应包含图样代号（图号）、图样名称、材料标记、比例、重量、共×张第×张（页次）、版本/标记以及签署信息，字段不得空缺。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "title_field",
+        "params": {
+          "required": [
+            "图号",
+            "名称",
+            "材料",
+            "比例",
+            "页次",
+            "重量",
+            "版本"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "confirmed",
+      "fix": "补全标题栏空白字段。"
+    },
+    {
+      "rule_id": "GB106091-02",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "签署与更改区"
+      },
+      "title": "签署栏与更改区应完整",
+      "requirement": "签署栏应有设计、校对、审核等人员签署及日期；有更改时更改区应记录标记、处数、分区、更改文件号、签名、日期，并与图样上的更改标记对应。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "sign_field",
+        "params": {
+          "required_sign": [
+            "设计",
+            "校对",
+            "审核",
+            "日期"
+          ],
+          "change_zone": [
+            "标记",
+            "处数",
+            "分区",
+            "更改文件号",
+            "签名",
+            "日期"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "confirmed",
+      "fix": "补齐签署与日期；更改处补记更改区。"
+    },
+    {
+      "rule_id": "GB106091-03",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "标题栏位置"
+      },
+      "title": "标题栏应位于图框右下角并与图框线相接",
+      "requirement": "标题栏应位于图框的右下角，其右边框和下边框与图框重合；看读方向应与图样一致。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查标题栏是否在右下角"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "移动到右下角并与图框线相接。"
+    },
+    {
+      "rule_id": "GB106091-04",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "标题栏格式"
+      },
+      "title": "标题栏格式应统一（标准格式或企业标准套用）",
+      "requirement": "标题栏应使用标准规定的格式或企业定型格式，同一企业内不得混用多种格式；栏目名称与顺序应一致。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "与受控模板比对"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "套用受控标题栏模板。"
+    },
+    {
+      "rule_id": "GB106091-05",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "标题栏字高"
+      },
+      "title": "标题栏中图样名称/代号字高应大于其他栏目",
+      "requirement": "标题栏中图样名称、图样代号应使用较大字高（一般为其余栏目字高的 1～2 号），且居中填写。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "目视字高对比"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "放大图样名称与代号的字高。"
+    },
+    {
+      "rule_id": "GB106091-06",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "签名真实"
+      },
+      "title": "签署人应为本人手签或电子签，不得代签",
+      "requirement": "签署人员应为实际承担相应职责的人员；电子签名应可识别签署人。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "检查签署人是否齐全且与职责对应"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "由相应责任人签署。"
+    },
+    {
+      "rule_id": "GB106091-07",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.1-2008",
+        "clause": "",
+        "anchor": "会签栏"
+      },
+      "title": "多专业共用图样应有会签栏",
+      "requirement": "需要多个专业会签的图样，应在标题栏附近设会签栏，并由会签人员签署及日期。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查是否需要会签栏"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "增设会签栏并完成会签。"
+    },
+    {
+      "rule_id": "GB106092-01",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.2-2009",
+        "clause": "",
+        "anchor": "明细栏"
+      },
+      "title": "装配图应配置明细栏",
+      "requirement": "装配图、部件图应配置明细栏，按标准规定的位置（通常紧接标题栏上方或左侧）自下而上填写。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "text_present",
+        "params": {
+          "patterns": [
+            "明细栏",
+            "明细表"
+          ],
+          "scope": "assembly"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补明细栏并按标准填写。"
+    },
+    {
+      "rule_id": "GB106092-02",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.2-2009",
+        "clause": "",
+        "anchor": "明细栏栏头"
+      },
+      "title": "明细栏栏头栏目应齐全",
+      "requirement": "明细栏栏头应包含：序号、代号、名称、数量、材料、单件重量、总计重量、备注（可按需删减但不得随意改名）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "text_present",
+        "params": {
+          "patterns": [
+            "序号",
+            "代号",
+            "名称",
+            "数量",
+            "材料"
+          ],
+          "note": "栏头字段核查",
+          "scope": "assembly"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补齐明细栏栏头栏目。"
+    },
+    {
+      "rule_id": "GB106092-03",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.2-2009",
+        "clause": "",
+        "anchor": "明细栏位置"
+      },
+      "title": "明细栏位置与标题栏相接",
+      "requirement": "明细栏一般置于标题栏上方或左侧，与标题栏相接；其序号自下而上或自上而下按标准填写。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查看明细栏位置与填写方向"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "调整明细栏位置与填写方向。"
+    },
+    {
+      "rule_id": "GB106092-04",
+      "category": "图面要素",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 10609.2-2009",
+        "clause": "",
+        "anchor": "明细序号连续"
+      },
+      "title": "明细栏序号应连续并与图样序号一致",
+      "requirement": "明细栏序号应连续（1、2、3…），并与装配图上标的序号一一对应，不得缺号、重号。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "seq_continuous",
+        "params": {
+          "target": "明细栏序号"
+        }
+      },
+      "severity": "B",
+      "level": "confirmed",
+      "fix": "重排明细栏序号并核对图面序号。"
+    }
+  ]
+}

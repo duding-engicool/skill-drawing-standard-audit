@@ -1,0 +1,2624 @@
+{
+  "schema": "drawing-audit-rules/1",
+  "version": "0.1",
+  "updated": "2026-12-25",
+  "note": "标注规范类规则：尺寸注法、公差配合、几何公差、表面结构、未注公差、标准件表示、简化表示、序号编排。要求栏为条款要点转写，非标准原文。",
+  "rules": [
+    {
+      "rule_id": "GB44584-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "尺寸要素"
+      },
+      "title": "尺寸标注四要素应齐全",
+      "requirement": "完整尺寸标注包括尺寸界线、尺寸线、箭头（或斜线/圆点）及尺寸数字；不可只有数字无尺寸线。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "抽查看是否有孤立尺寸数字"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补全尺寸界线、尺寸线与箭头。"
+    },
+    {
+      "rule_id": "GB44584-02",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "尺寸界线超出"
+      },
+      "title": "尺寸界线应超出尺寸线约 2～3 mm",
+      "requirement": "尺寸界线应自轮廓线、轴线或对称中心线引出，并超出尺寸线末端约 2～3 mm。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看尺寸界线是否超出尺寸线"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "把尺寸界线移至超出尺寸线 2～3 mm。"
+    },
+    {
+      "rule_id": "GB44584-03",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "尺寸界线起点"
+      },
+      "title": "尺寸界线与轮廓线间约留 1 mm 间隙",
+      "requirement": "尺寸界线一般从轮廓线引出，与轮廓线间留约 1 mm 间隙；也可利用轮廓线、轴线或对称中心线作尺寸界线。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看尺寸界线是否直接贴轮廓"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "将尺寸界线起始点外移约 1 mm。"
+    },
+    {
+      "rule_id": "GB44584-04",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "尺寸线代替"
+      },
+      "title": "尺寸线不得用其他图线代替",
+      "requirement": "尺寸线不能用轮廓线、轴线、中心线或其他图线代替，也不能画在其他图线的延长线上。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查是否有用中心线/轮廓线作尺寸线"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补画独立尺寸线。"
+    },
+    {
+      "rule_id": "GB44584-05",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "尺寸线相交"
+      },
+      "title": "尺寸线与尺寸界线不得相交",
+      "requirement": "尺寸线之间不应相交；尺寸线与尺寸界线不宜相交（否则应重排标注位置）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "检索尺寸标注交叠区域"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "调整尺寸线位置避免交叉。"
+    },
+    {
+      "rule_id": "GB44584-06",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "数字被穿"
+      },
+      "title": "尺寸数字不得被任何图线穿过",
+      "requirement": "尺寸数字不可被任何图线穿过；无法避开时，应把图线断开。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "目视检查数字是否被剖面线/轮廓线穿过"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "移开尺寸或断开穿过图线。"
+    },
+    {
+      "rule_id": "GB44584-07",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "数字方向"
+      },
+      "title": "尺寸数字字头方向应符合规定",
+      "requirement": "水平尺寸数字字头向上，字头朝左；竖直尺寸数字字头应朝左；倾斜尺寸数字应使字头保持向上。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "抽查水平/垂直尺寸数字朝向"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "修正尺寸数字朝向（或用标准标注样式）。"
+    },
+    {
+      "rule_id": "GB44584-08",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "角度数字"
+      },
+      "title": "角度尺寸数字应水平书写",
+      "requirement": "角度尺寸的数字一律水平书写，一般注在尺寸线中断处；角度尺寸线为以角顶为圆心的圆弧。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查角度标注数字方向"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "把角度数字改为水平书写。"
+    },
+    {
+      "rule_id": "GB44584-09",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "直径符号"
+      },
+      "title": "圆或大于半圆的圆弧应注直径 φ",
+      "requirement": "完整圆或大于半圆的圆弧应注直径，尺寸数字前加直径符号 φ。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "patterns": [
+            "[φΦ⌀Ø]\\s?\\d"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补注 φ 或改用直径标注。"
+    },
+    {
+      "rule_id": "GB44584-10",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "半径符号"
+      },
+      "title": "圆弧应注半径 R",
+      "requirement": "小于或等于半圆的圆弧应注半径，数字前加半径符号 R；半径过大时可用折线标注。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "patterns": [
+            "R\\s?\\d"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补注 R 或改用半径标注。"
+    },
+    {
+      "rule_id": "GB44584-11",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "球面符号"
+      },
+      "title": "球面应注 Sφ 或 SR",
+      "requirement": "表达球面的尺寸应在符号（φ 或 R）前加 S，如 Sφ30、SR15。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "patterns": [
+            "S[φΦ⌀Ø]|SR"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "在直径/半径符号前加 S。"
+    },
+    {
+      "rule_id": "GB44584-12",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "倒角标注"
+      },
+      "title": "45°倒角可用 C 简化标注",
+      "requirement": "非 45° 倒角应标注角度与长度；45° 倒角可用“C数值”简化标注（如 C1、C0.5）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "patterns": [
+            "(?<![A-Z])C\\s?\\d+(\\.\\d+)?"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按简化注法统一 C 标注，或注全角度+长度。"
+    },
+    {
+      "rule_id": "GB44584-13",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "单位不写"
+      },
+      "title": "线性尺寸数字不得带单位 mm",
+      "requirement": "线性尺寸的数值以毫米为单位时，可不注单位；不得在尺寸数字后加写 mm 或毫米。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "forbidden": [
+            "\\d\\s?mm\\b",
+            "\\d\\s?毫米"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "删除尺寸数字后的单位。"
+    },
+    {
+      "rule_id": "GB44584-14",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "重复标注"
+      },
+      "title": "同一尺寸不得重复标注",
+      "requirement": "同一尺寸（同一要素）只标注一次，不得在不同视图重复标注（冗余尺寸应删除）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "同尺寸同视图重复标注极易漏看，需人工通读"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "删除冗余尺寸，保留一个。"
+    },
+    {
+      "rule_id": "GB44584-15",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "尺寸链封闭"
+      },
+      "title": "尺寸链不得封闭",
+      "requirement": "同一方向上的串联尺寸链应留出一个自由尺寸，不得封闭（封闭尺寸链会造成过约束）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "找出沿同一方向首尾相接的闭合尺寸链"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "去掉一个形成链的的尺寸，改为参考尺寸或标注为括号。"
+    },
+    {
+      "rule_id": "GB44584-16",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "尺寸位置"
+      },
+      "title": "尺寸应尽量注在图样轮廓线外",
+      "requirement": "尺寸应尽量注在图样轮廓线之外，避免在家轮廓内拉尺寸线导致图线密集。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看轮廓内标注密度"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "把尺寸移出中心轮廓区域。"
+    },
+    {
+      "rule_id": "GB44584-17",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "参考尺寸"
+      },
+      "title": "参考尺寸应加圆括号",
+      "requirement": "参考尺寸（封闭链中多余尺寸）应加圆括号并在技术要求中说明，不计入检验。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "patterns": [
+            "\\(\\s*\\d+(\\.\\d+)?\\s*\\)"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "将参考尺寸加圆括号标注。"
+    },
+    {
+      "rule_id": "GB44584-18",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "理论正确尺寸"
+      },
+      "title": "理论正确尺寸应加矩形框",
+      "requirement": "理论正确尺寸（TED）应加矩形框标注，不注偏差，与几何公差配合使用。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查是否有带框尺寸并与形位公差对应"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准加框标注。"
+    },
+    {
+      "rule_id": "GB44584-19",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "角度符号"
+      },
+      "title": "角度数值应用 °、′、″",
+      "requirement": "角度尺寸数值应使用度（°）、分（′）、秒（″）符号；度分秒应可读。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "patterns": [
+            "°|′|″"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补全角度单位符号。"
+    },
+    {
+      "rule_id": "GB44584-20",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "小数位数"
+      },
+      "title": "同一尺寸簇的小数位数应一致",
+      "requirement": "同一尺寸族或同类尺寸的小数位数应统一（如全部保留两位），不得混用。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "逐类看小数位数"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "统一小数位数。"
+    },
+    {
+      "rule_id": "GB44584-21",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "数字倒置"
+      },
+      "title": "尺寸数字不得倒置或倾斜书写",
+      "requirement": "尺寸数字不得倒置（如沿圆弧标注时数字朝向混乱、倒着写）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查圆弧/斜线尺寸数字是否倒置"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "调整标注使字头向上。"
+    },
+    {
+      "rule_id": "GB44584-22",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "窄小位置"
+      },
+      "title": "窄小尺寸可用外置箭头或引线",
+      "requirement": "尺寸线间距过小时，可把箭头外置、用细线引出；仍不可时可用圆点或斜线代替箭头。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查密集区箭头是否挤成一团"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改用外置箭头或引出标注。"
+    },
+    {
+      "rule_id": "GB44584-23",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "对称符号"
+      },
+      "title": "对称机件可只画一半/四分之一并加对称符号",
+      "requirement": "对称或只画一部分的视图应在对称中心线两端加对称符号（两条短平行细实线），可只标注一个方向尺寸。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查对称图是否图示对称符号"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补画对称符号。"
+    },
+    {
+      "rule_id": "GB44584-24",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "斜度锥度"
+      },
+      "title": "斜度与锥度应按标准符号标注",
+      "requirement": "斜度、锥度应用规定符号（∠、△）及数值标注，数值按标准以比例或百分数形式填写。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查斜度/锥度标注符号"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补符号并改数值写法。"
+    },
+    {
+      "rule_id": "GB44584-25",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "重复尺寸链"
+      },
+      "title": "同一要素的尺寸不得在不同视图中重复",
+      "requirement": "同一要素的尺寸一般只在表达该要素最清楚的视图上标注，不宜多视图重复。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "扫图看是否双视图重复注同一尺寸"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "删除重复视图上的尺寸。"
+    },
+    {
+      "rule_id": "GB44584-26",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.4-2003",
+        "clause": "",
+        "anchor": "尺寸线越过"
+      },
+      "title": "尺寸线不应越过其他尺寸线或轮廓线",
+      "requirement": "尺寸线应尽量独立，不得跨越其他尺寸线或穿过轮廓线。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看是否有尺寸线跨越轮廓"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "重排尺寸线位置。"
+    },
+    {
+      "rule_id": "GB44585-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.5-2003",
+        "clause": "",
+        "anchor": "极限偏差位置"
+      },
+      "title": "极限偏差应注在基本尺寸右上方/右下方",
+      "requirement": "极限偏差应注在基本尺寸的右上方（上偏差）与右下方（下偏差），上偏差字符应不小于下偏差不写。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查标注文字是否为上下堆叠样式"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "按上下偏差形式重标。"
+    },
+    {
+      "rule_id": "GB44585-02",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.5-2003",
+        "clause": "",
+        "anchor": "对称偏差"
+      },
+      "title": "上下偏差相同时应用 ± 标注",
+      "requirement": "当上、下偏差数值相同时，应以 ± 加单一数值标注（如 φ30±0.05），不得写成 +0.05/-0.05 两行。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "patterns": [
+            "±\\s?\\d"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "把对称偏差改为 ± 形式。"
+    },
+    {
+      "rule_id": "GB44585-03",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.5-2003",
+        "clause": "",
+        "anchor": "零偏差"
+      },
+      "title": "零偏差也应写出并带符号",
+      "requirement": "当某一偏差为零时，应写出“0”并带符号位置（如 0/-0.05 中的 0 应写出），不得省略。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "patterns": [
+            "(\\+0\\b|(?<![\\d.])0\\b)"
+          ],
+          "note": "反查：只有单边数值时提示"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补写零偏差。"
+    },
+    {
+      "rule_id": "GB44585-04",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.5-2003",
+        "clause": "",
+        "anchor": "偏差小数位一致"
+      },
+      "title": "同一尺寸上下偏差小数位应一致",
+      "requirement": "上、下偏差的小数位数应相同（如 +0.05/-0.00 与 +0.1 不可混用，应为 +0.05/0 或 +0.10/+0.05）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "比对偏差小数位"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "统一小数位数。"
+    },
+    {
+      "rule_id": "GB44585-05",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.5-2003",
+        "clause": "",
+        "anchor": "偏差单位"
+      },
+      "title": "偏差数值不得加单位",
+      "requirement": "极限偏差与配合代号的数值均以 mm 为单位，不写单位。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "forbidden": [
+            "±?\\d+\\.\\d+\\s?mm"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "删去偏差后的 mm。"
+    },
+    {
+      "rule_id": "GB44585-06",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.5-2003",
+        "clause": "",
+        "anchor": "公差带代号"
+      },
+      "title": "公差带代号应按标准写法",
+      "requirement": "只注公差带代号时，应写在基本尺寸之后（如 φ30H7、φ30h6），不得写在尺寸前或与数字混写。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "patterns": [
+            "[φΦ⌀ØR]?\\s?\\d+(\\.\\d+)?\\s?[A-Za-z]{1,2}\\d{1,2}\\b"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准写法标注。"
+    },
+    {
+      "rule_id": "GB44585-07",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.5-2003",
+        "clause": "",
+        "anchor": "配合代号"
+      },
+      "title": "配合代号应用分式形式（孔/轴）",
+      "requirement": "配合代号由孔公差带代号与轴公差带代号组成，中间用斜线分开，写成分式形式（如 φ30H7/g6）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "patterns": [
+            "[A-Z]{1,2}\\s?\\d{1,2}\\s*/\\s*[a-z]{1,2}\\s?\\d{1,2}"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按分式形式重标配合代号。"
+    },
+    {
+      "rule_id": "GB44585-08",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.5-2003",
+        "clause": "",
+        "anchor": "正负号"
+      },
+      "title": "正偏差必须带 + 号",
+      "requirement": "正偏差数值应带“+”号，负偏差带“-”号，符号不得省略。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "note": "查只写数值无符号的上下偏差"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补写正负号。"
+    },
+    {
+      "rule_id": "GB44585-09",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.5-2003",
+        "clause": "",
+        "anchor": "矛盾标注"
+      },
+      "title": "同一尺寸不得同时给出互相矛盾的公差与配合",
+      "requirement": "同一基本尺寸不得同时标注配合代号与不同的极限偏差且数值矛盾。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "找同一尺寸被标两种不同公差的情况"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "二选一保留正确的。"
+    },
+    {
+      "rule_id": "GB44585-10",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.5-2003",
+        "clause": "",
+        "anchor": "参考尺寸不注公差"
+      },
+      "title": "参考尺寸不应注公差",
+      "requirement": "参考尺寸、括号尺寸一般不应标注极限偏差与配合代号。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查括号尺寸是否带公差"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "去掉参考尺寸的公差或改为正式尺寸。"
+    },
+    {
+      "rule_id": "GB44585-11",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.5-2003",
+        "clause": "",
+        "anchor": "公差位置"
+      },
+      "title": "公差应注在公称尺寸右侧",
+      "requirement": "极限偏差与公差带代号应紧随基本尺寸右侧标注，不得写在尺寸线另一端。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看公差是否贴错位置"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "把公差移至尺寸右侧。"
+    },
+    {
+      "rule_id": "GB44585-12",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.5-2003",
+        "clause": "",
+        "anchor": "配合来源"
+      },
+      "title": "选用配合时应用基孔制/基轴制标准代号",
+      "requirement": "配合应优先选用基孔制配合；选基轴制时应有理由，并采用标准规定的公差带代号。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查是否有非标准代号（如自行编的配合）"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改用标准公差带代号。"
+    },
+    {
+      "rule_id": "GB1182-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "基准字母"
+      },
+      "title": "基准字母不得使用 I、O、Q、X",
+      "requirement": "基准字母应用大写拉丁字母表示，不得使用容易混淆的 I、O、Q、X。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "基准标注",
+          "forbidden": [
+            "基准\\s?[IOQX]",
+            "\\[[IOQX]\\]"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "改用 A、B、C、D 等允许字母并同步修改基准符号。"
+    },
+    {
+      "rule_id": "GB1182-02",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "框格顺序"
+      },
+      "title": "公差框格应按 符号|公差值|基准 顺序填写",
+      "requirement": "公差框格按顺序填写：几何特征符号、公差值（含附加符号）、基准符号；基准可多个（如 A|B|C）按主次排列。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查框格顺序是否颠倒"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "按顺序重排框格。"
+    },
+    {
+      "rule_id": "GB1182-03",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "框格留空"
+      },
+      "title": "公差框格不得留空",
+      "requirement": "框格内不得留空白；不需要基准时不得保留空白框格。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看是否有空框格"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "删掉空框格或补齐内容。"
+    },
+    {
+      "rule_id": "GB1182-04",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "形状公差基准"
+      },
+      "title": "形状公差可不注基准，方向/位置公差应注基准",
+      "requirement": "形状公差（直线度、平面度、圆度、圆柱度）可不注基准；方向、位置和跳动公差应标注基准。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查方向/位置/跳动公差是否缺基准"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补基准或修正公差项目。"
+    },
+    {
+      "rule_id": "GB1182-05",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "公差值前符号"
+      },
+      "title": "公差带为圆柱或圆时公差值前应加 φ",
+      "requirement": "当公差带为圆柱形或圆形区域时，应在公差值前加 φ（如 φ0.05）；平面/直线类不加。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "公差框格",
+          "patterns": [
+            "[φΦ⌀Ø]\\s?0\\.\\d+"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补 φ 或删去多余 φ。"
+    },
+    {
+      "rule_id": "GB1182-06",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "公共基准"
+      },
+      "title": "公共基准字母之间用短横线连接",
+      "requirement": "公共基准应写成“A-B”形式（两个字母用短横线连接），不得写成“A/B”或“AB”。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "基准标注",
+          "patterns": [
+            "[A-Z]-[A-Z]"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改为 A-B 形式。"
+    },
+    {
+      "rule_id": "GB1182-07",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "全周符号"
+      },
+      "title": "全周要素应在公差值后加全周符号",
+      "requirement": "当公差适用于全部要素轮廓时，应在公差值后加全周符号（圆圈）；仅在部分轮廓时注明范围。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查是否有全周标注/全周符号"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "加全周符号或注明适用范围。"
+    },
+    {
+      "rule_id": "GB1182-08",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "修饰符"
+      },
+      "title": "公差带修饰符应按标准填写",
+      "requirement": "公差值后可使用的修饰符（如 L 最小实体、M 最大实体、P 延伸）应按标准代号填写，且仅在适用时使用。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查 M/L/P 用法"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准修正修饰符。"
+    },
+    {
+      "rule_id": "GB1182-09",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "符号合法"
+      },
+      "title": "几何特征符号应使用标准符号",
+      "requirement": "公差框格首格应使用标准几何特征符号（如直线度、平面度、圆度、圆柱度、度度、平行度、垂直度、倾斜度、位置度、同轴度、对称度、圆跳动、全跳动等），不得自制符号。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "抽查框格首格符号"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "改用标准符号。"
+    },
+    {
+      "rule_id": "GB1182-10",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "基准符号画法"
+      },
+      "title": "基准符号由字母、连线与基准三角形组成",
+      "requirement": "基准应用带字母的矩形框经连线与基准三角形连接，基准三角形底边应与要素的轮廓线或其延长线重合。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查基准符号是否贴到轮廓"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "重画基准符号，使三角形贴于轮廓线。"
+    },
+    {
+      "rule_id": "GB1182-11",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "复合公差"
+      },
+      "title": "复合公差框格应按标准形式填写",
+      "requirement": "复合公差应上格注总公差、下格注分项公差，两格应按相同基准与要素填写。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查是否有复合框格"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准形式补全复合框格。"
+    },
+    {
+      "rule_id": "GB1182-12",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "理论正确尺寸"
+      },
+      "title": "带框尺寸应与几何公差配合使用",
+      "requirement": "理论正确尺寸应有对应的几何公差（位置度等）约束，否则带框尺寸无意义。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查带框尺寸是否有对应几何公差"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补几何公差或改为普通尺寸。"
+    },
+    {
+      "rule_id": "GB1182-13",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "基准顺序"
+      },
+      "title": "多个基准应按主次顺序标注",
+      "requirement": "同时标注多个基准时，基准字母应按主次顺序排列（主基准在前），且字母不得重复。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看基准字母是否重复或顺序不一致"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按主次重排基准字母。"
+    },
+    {
+      "rule_id": "GB1182-14",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "框格字高"
+      },
+      "title": "框格尺寸与字高应与尺寸数字匹配",
+      "requirement": "公差框格的高度应与字体高度相适应（一般为字高的 2 倍左右），不得明显过大过小。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "目视框格大小比例"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "调整框格与字高比例。"
+    },
+    {
+      "rule_id": "GB1182-15",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1182-2018",
+        "clause": "",
+        "anchor": "基准要素"
+      },
+      "title": "基准应标注在真实要素轮廓或其延长线上",
+      "requirement": "基准只能标注在要素的轮廓线或其延长线上，不得标在中心线或空白处（除非标注为轴线）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查基准是否标在中心线上"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "把基准改标在轮廓线上或标明为轴线。"
+    },
+    {
+      "rule_id": "GB131-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 131-2006",
+        "clause": "",
+        "anchor": "粗糙度标注"
+      },
+      "title": "表面结构应标注参数与数值",
+      "requirement": "表面结构要求应用标准符号标注，并给出参数代号与数值（如 Ra 3.2），单位 μm。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "全图文字",
+          "patterns": [
+            "Ra\\s?\\d+(\\.\\d+)?",
+            "Rz\\s?\\d+(\\.\\d+)?"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补标注或修正符号。"
+    },
+    {
+      "rule_id": "GB131-02",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 131-2006",
+        "clause": "",
+        "anchor": "参数符号"
+      },
+      "title": "参数代号应在标准允许范围内",
+      "requirement": "表面结构参数应使用标准允许的参数代号（如 Ra、Rz）；不得使用已作废或非标准代号（如 Ry、Sm 等）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "全图文字",
+          "forbidden": [
+            "\\bRy\\s?\\d",
+            "\\bSm\\s?\\d"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改为标准参数代号。"
+    },
+    {
+      "rule_id": "GB131-03",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 131-2006",
+        "clause": "",
+        "anchor": "标注位置"
+      },
+      "title": "表面结构应标在轮廓线或其延长线上",
+      "requirement": "表面结构符号应标在可见轮廓线、尺寸界线或其延长线上，也可引出标注；不得标在不可见轮廓线上。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查符号是否落在虚线/空白"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "移至可见轮廓线或延长线上。"
+    },
+    {
+      "rule_id": "GB131-04",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 131-2006",
+        "clause": "",
+        "anchor": "参数位置"
+      },
+      "title": "参数应注在符号右侧",
+      "requirement": "表面结构符号的方向应与文字方向保持一致，参数代号及数值注在符号右侧。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看参数是否写在符号左侧/上方"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准把参数写在符号右侧。"
+    },
+    {
+      "rule_id": "GB131-05",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 131-2006",
+        "clause": "",
+        "anchor": "重复粗糙度"
+      },
+      "title": "同一表面不得重复或矛盾标注",
+      "requirement": "同一表面不得重复标注粗糙度；不得同一表面出现两个不同数值而无区分。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查同表面多处标注"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "删除重复或将不同要求分为不同表面。"
+    },
+    {
+      "rule_id": "GB131-06",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 131-2006",
+        "clause": "",
+        "anchor": "其余统一标注"
+      },
+      "title": "多用“其余”统一标注",
+      "requirement": "当多个表面有相同粗糙度要求时，可将该要求统一标注在图样右上方，写“其余”；局部要素另行标注。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看是否多处重复抄写同一数值"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改为“其余 Ra×”统一标注。"
+    },
+    {
+      "rule_id": "GB131-07",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 131-2006",
+        "clause": "",
+        "anchor": "单位不写"
+      },
+      "title": "粗糙度数值不得加 μm",
+      "requirement": "糙度数值后不写单位（后应加 μm 或将单位写入图面说明），不得与数字连写。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "全图文字",
+          "forbidden": [
+            "Ra\\s?\\d+(\\.\\d+)?\\s?μm"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "去掉数值后的 μm。"
+    },
+    {
+      "rule_id": "GB131-08",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 131-2006",
+        "clause": "",
+        "anchor": "符号尺寸"
+      },
+      "title": "符符号横线长度应与字高匹配",
+      "requirement": "表面结构符号的长边与短边长度应与字高协调（一般以字高为单位选取），不得过大过小。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "目视符号大小比例"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准符号尺寸重画。"
+    },
+    {
+      "rule_id": "GB131-09",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 131-2006",
+        "clause": "",
+        "anchor": "局部处理"
+      },
+      "title": "局部表面处理应用带说明的标注",
+      "requirement": "只对局部表面有要求时，应用带说明的符号（引导线指向该表面）或在图面上注明范围。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查局部表面是否无标注"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "加局部标注或注明范围。"
+    },
+    {
+      "rule_id": "GB131-10",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 131-2006",
+        "clause": "",
+        "anchor": "精度匹配"
+      },
+      "title": "粗糙度要求应与尺寸公差水平匹配",
+      "requirement": "粗糙度要求应与尺寸公差、几何公差相匹配（高精度尺寸配低 Ra），不得出现明显矛盾（如 IT7 配 Ra 25）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "抽查高精度尺寸旁的粗糙度"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "核对公差与粗糙度的匹配性。"
+    },
+    {
+      "rule_id": "GB1184-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1184-1996",
+        "clause": "",
+        "anchor": "未注几何公差声明"
+      },
+      "title": "未注形状和位置公差应在技术要求中声明",
+      "requirement": "图样上未注形状和位置公差的要素，应在技术要求中注明采用的标准与未注公差等级（如未注几何公差按 GB/T 1184-K）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "text_present",
+        "params": {
+          "patterns": [
+            "未注形位公差",
+            "未注几何公差",
+            "GB/T 1184",
+            "1184-"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "confirmed",
+      "fix": "在技术要求中补写未注几何公差声明。"
+    },
+    {
+      "rule_id": "GB1184-02",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1184-1996",
+        "clause": "",
+        "anchor": "未注等级"
+      },
+      "title": "未注几何公差等级应注明 H/K/L",
+      "requirement": "未注形状和位置公差应采用 H、K、L 三个等级之一，并在技术要求中注明（如“未注形位公差按 GB/T 1184-m”中的 K 级）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "全图文字",
+          "patterns": [
+            "GB/T\\s?1184[\\s-]?[HKL]",
+            "1184-[HKL]"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补注未注几何公差等级。"
+    },
+    {
+      "rule_id": "GB1184-03",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1184-1996",
+        "clause": "",
+        "anchor": "未注适用范围"
+      },
+      "title": "未注公差适用于未单独标注几何公差的要素",
+      "requirement": "未注几何公差仅适用于图样上未单独标注几何公差的要素，不适用于已注公差的要素，也不适用于已注就位的要素。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "核对是否把已注公差要素也算入未注"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "确认未注公差的适用范围。"
+    },
+    {
+      "rule_id": "GB1184-04",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1184-1996",
+        "clause": "",
+        "anchor": "未注值"
+      },
+      "title": "未注几何公差值应与标准表一致",
+      "requirement": "未注几何公差值应按标准规定的数值表（分直线度/平面度、垂直度、同轴度/对称度/圆跳动等）取值，不得自行规定。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "抽查未注公差值与标准表"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准表核对等级对应的数值。"
+    },
+    {
+      "rule_id": "GB1184-05",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1184-1996",
+        "clause": "",
+        "anchor": "圆度未注"
+      },
+      "title": "圆度未注公差应与同级直线度/平面度对应",
+      "requirement": "圆度的未注公差值等于同级直线度/平面度的未注公差值（另有规定除外）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "核对圆度是否有单独要求"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准确认圆度未注值。"
+    },
+    {
+      "rule_id": "GB1804-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1804-2000",
+        "clause": "",
+        "anchor": "未注公差声明"
+      },
+      "title": "未注公差尺寸应在技术要求中声明等级",
+      "requirement": "未注公差的线性尺寸和角度尺寸应在技术要求或标题栏附近声明采用的公差等级（精密 f、中等 m、粗糙 c、最粗 v），如“未注公差按 GB/T 1804-m”。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "text_present",
+        "params": {
+          "patterns": [
+            "未注公差",
+            "GB/T 1804",
+            "GB/T1804",
+            "1804-m"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "confirmed",
+      "fix": "在技术要求中补写未注公差声明及等级。"
+    },
+    {
+      "rule_id": "GB1804-02",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1804-2000",
+        "clause": "",
+        "anchor": "等级代号"
+      },
+      "title": "未注公差等级应为 f/m/c/v",
+      "requirement": "未注公差等级应使用 f（精密）、m（中等）、c（粗糙）、v（最粗）四个等级代号之一，且应在声明中明确写出。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "全图文字",
+          "patterns": [
+            "1804\\s?[-—]\\s?[fmcv]",
+            "公差等级[：:]?[fmcv]"
+          ]
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "补写标准等级代号。"
+    },
+    {
+      "rule_id": "GB1804-03",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1804-2000",
+        "clause": "",
+        "anchor": "线性未注公差值"
+      },
+      "title": "线性尺寸未注极限偏差应与等级表一致",
+      "requirement": "线性尺寸的未注极限偏差应按标准规定的数值表按尺寸分段取值（f/m/c/v 共用同一分段表，数值不同）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "对照标准表核对取值（内置表依 f/m/c/v 各分段值）"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准表核对。"
+    },
+    {
+      "rule_id": "GB1804-04",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1804-2000",
+        "clause": "",
+        "anchor": "角度未注公差"
+      },
+      "title": "角度尺寸未注公差按短边长度取值",
+      "requirement": "角度尺寸未注公差的数值与角度短边的长度有关，应按标准规定的分段表（10～50、50～120、120～400、>400 mm）取相应角度公差。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "核对角度未注公差取值"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准表及短边长度取公差。"
+    },
+    {
+      "rule_id": "GB1804-05",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1804-2000",
+        "clause": "",
+        "anchor": "倒角未注公差"
+      },
+      "title": "倒角与圆角尺寸的未注公差单独规定",
+      "requirement": "倒角与圆角尺寸的未注极限偏差按标准对倒角、圆角的高度或半径给出，不得套用线性尺寸公差表。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查倒角/圆角是否按线性尺寸处理"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准单独处理倒角/圆角未注公差。"
+    },
+    {
+      "rule_id": "GB1804-06",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 1804-2000",
+        "clause": "",
+        "anchor": "声明位置"
+      },
+      "title": "未注公差声明应写在技术要求内",
+      "requirement": "未注公差声明应写在技术要求或图样标题栏附近的明显位置，不得只写在未注明的空白处或口头约定。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查声明是否写在技术要求内"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "把声明移入技术要求段。"
+    },
+    {
+      "rule_id": "GB44591-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4459.1-1995",
+        "clause": "",
+        "anchor": "螺纹标记"
+      },
+      "title": "螺纹应按标准完整标记",
+      "requirement": "螺纹标记应含牙型代号、尺寸、螺距（细牙时）、公差带代号、旋合长度（如需），如 M12×1.5-6g-L。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "全图文字",
+          "patterns": [
+            "M\\s?\\d+(\\.\\d+)?(×\\d+(\\.\\d+)?)?(-[0-9A-Za-z]+)?"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补全螺纹标记。"
+    },
+    {
+      "rule_id": "GB44591-02",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4459.1-1995",
+        "clause": "",
+        "anchor": "粗牙不注螺距"
+      },
+      "title": "粗牙普通螺纹不注螺距",
+      "requirement": "粗牙普通螺纹的标记不注螺距，只写 M 加公称直径；细牙螺纹应注螺距。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查粗牙是否多余地注了螺距"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "删去粗牙螺距或确认是细牙。"
+    },
+    {
+      "rule_id": "GB44591-03",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4459.1-1995",
+        "clause": "",
+        "anchor": "螺纹公差带"
+      },
+      "title": "内螺纹用大写字母，外螺纹用小写字母",
+      "requirement": "螺纹公差带代号：内螺纹用大写字母（如 6H、7H），外螺纹用小写字母（如 6g、6h）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "全图文字",
+          "patterns": [
+            "M\\s?\\d+.*?[- ]\\d?[A-Z]{1,2}\\d?[A-Za-z]?"
+          ],
+          "note": "识别后核对大小写"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按内/外螺纹修正大小写。"
+    },
+    {
+      "rule_id": "GB44591-04",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4459.1-1995",
+        "clause": "",
+        "anchor": "左旋"
+      },
+      "title": "左旋螺纹应注 LH，右旋不注",
+      "requirement": "左旋螺纹应在公差带代号后注 LH；右旋螺纹不注旋向。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "全图文字",
+          "patterns": [
+            "LH\\b"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "左旋补注 LH，右旋删去 RH。"
+    },
+    {
+      "rule_id": "GB44591-05",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4459.1-1995",
+        "clause": "",
+        "anchor": "螺纹画法"
+      },
+      "title": "螺纹画法应符合规定",
+      "requirement": "外螺纹牙顶用粗实线、牙底用细实线，螺纹终止线用粗实线；内螺纹相反（剖视时牙顶细实线、牙底粗实线）；在端视图中，牙底圆约画 3/4 圈。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查螺纹牙顶/牙底线型"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准重画螺纹。"
+    },
+    {
+      "rule_id": "GB44591-06",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4459.1-1995",
+        "clause": "",
+        "anchor": "螺纹长度"
+      },
+      "title": "螺纹长度与有效长度应标注",
+      "requirement": "需要时螺纹长度（或有效螺纹长度）应明确标注，不得只注直径不注长度。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查螺纹是否有长度标注"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补注螺纹长度/有效螺纹长度。"
+    },
+    {
+      "rule_id": "GB44592-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4459.2-2003",
+        "clause": "",
+        "anchor": "齿轮表示法"
+      },
+      "title": "齿轮应用规定画法并列出参数表",
+      "requirement": "齿轮常用剖视表达；分度圆用点画线，齿顶圆用粗实线，齿根圆可不画或画细实线；并在图样右上方列出参数表（模数、齿数、压力角、精度等级等）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查齿轮参数表与分度圆画法"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补参数表并修分度圆画法。"
+    },
+    {
+      "rule_id": "GB44593-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4459.3-2000",
+        "clause": "",
+        "anchor": "花键表示法"
+      },
+      "title": "花键应用标准画法与标注",
+      "requirement": "花键应用标准规定画法，并在图上标注标号、定心方式与配合（或按标准列表标注）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查花键是否有标准标注"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准补花键标注。"
+    },
+    {
+      "rule_id": "GB44594-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4459.4-2003",
+        "clause": "",
+        "anchor": "弹簧表示法"
+      },
+      "title": "弹簧应画指定视图并注参数",
+      "requirement": "弹簧应画主视图（必要时加以局部剖），标注自由高度、线径、圈数、旋向等经标准规定的参数。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查弹簧参数是否齐全"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补弹簧参数。"
+    },
+    {
+      "rule_id": "GB44595-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4459.5-1999",
+        "clause": "",
+        "anchor": "中心孔表示法"
+      },
+      "title": "中心孔应按标准符号或规定简化画法标注",
+      "requirement": "中心孔可用标准代号（如 A3.15/10）标注，或用规定简化画法表示；可见可省。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查中心孔标注是否用标准代号"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准代号标注中心孔。"
+    },
+    {
+      "rule_id": "GB44597-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4459.7-2017",
+        "clause": "",
+        "anchor": "滚动轴承表示法"
+      },
+      "title": "滚动轴承应用简化画法并注型号",
+      "requirement": "滚动轴承应用简化画法绘制，注出轴承类型代号（型号），必要时注精度等级。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查轴承是否注型号"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补轴承型号与精度等级。"
+    },
+    {
+      "rule_id": "GB16675-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 16675.1-2012",
+        "clause": "",
+        "anchor": "简化画法"
+      },
+      "title": "对称/相同结构可采用简化画法并注明数量",
+      "requirement": "对称机件可只画一半/四分之一；相同结构可只画一个并注明数量（如 6×M6），但不得引起误解。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看简化是否符合标准"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准简化或在图旁注明数量。"
+    },
+    {
+      "rule_id": "GB16675-02",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 16675.1-2012",
+        "clause": "",
+        "anchor": "相同要素"
+      },
+      "title": "相同结构可只画一个并标注数量",
+      "requirement": "相同要素（孔、槽、齿等）可只画一个并注明“n×”，省略部分需用中心线或标记表示位置。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "regex",
+        "params": {
+          "target": "标注文字",
+          "patterns": [
+            "\\d+\\s?[×xX]\\s?[φΦ⌀ØRM]?\\d"
+          ]
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准注数量。"
+    },
+    {
+      "rule_id": "GB16675-03",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 16675.1-2012",
+        "clause": "",
+        "anchor": "断开画法"
+      },
+      "title": "长机件可断开画法，断开处应画双折线",
+      "requirement": "细长机件可断开缩短绘制，断开处用双折线，并标注实际长度尺寸。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查断开处是否用双折线且标尺寸"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补双折线并标注总长。"
+    },
+    {
+      "rule_id": "GB16675-04",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 16675.2-2012",
+        "clause": "",
+        "anchor": "简化注法"
+      },
+      "title": "尺寸可采用标准规定的简化注法",
+      "requirement": "可采用的简化注法（如共用尺寸线的连注、倒角/圆角合并标注、分式尺寸等）应符合标准，不得自创。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查是否有自创简化注法"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "改回标准注法。"
+    },
+    {
+      "rule_id": "GB16675-05",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 16675.2-2012",
+        "clause": "",
+        "anchor": "简化不致误"
+      },
+      "title": "简化后不应引起误解或漏标",
+      "requirement": "采用简化表达后，必须保证不引起误解；若可能引起误解，应恢复完整表达或加注说明。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "人工判断简化是否引起歧义"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "恢完整表达或加注说明。"
+    },
+    {
+      "rule_id": "GB44582-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.2-2003",
+        "clause": "",
+        "anchor": "序号连续"
+      },
+      "title": "装配图序号应连续编号",
+      "requirement": "装配图上零、部件序号应按顺序连续编排（1、2、3…），不得重号、跳号。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "seq_continuous",
+        "params": {
+          "target": "序号标注"
+        }
+      },
+      "severity": "B",
+      "level": "confirmed",
+      "fix": "重排序号并同步修改明细栏。"
+    },
+    {
+      "rule_id": "GB44582-02",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.2-2003",
+        "clause": "",
+        "anchor": "序号字高"
+      },
+      "title": "序号字高应大于尺寸数字",
+      "requirement": "序号的字高应比尺寸数字大一号或两号，且同一图样中一致。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "目视比序号与尺寸数字大小"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "放序号字高。"
+    },
+    {
+      "rule_id": "GB44582-03",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.2-2003",
+        "clause": "",
+        "anchor": "序号排列"
+      },
+      "title": "序号应水平/竖直排列整齐",
+      "requirement": "序号应按水平方向或竖直方向排列整齐，不得倾斜或杂乱。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "看序号是否整齐对齐"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "重排序号位置使之整齐。"
+    },
+    {
+      "rule_id": "GB44582-04",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.2-2003",
+        "clause": "",
+        "anchor": "指引线端头"
+      },
+      "title": "指引线端头应指到零件轮廓内",
+      "requirement": "指引线末端应画圆点（或箭头）指在零件轮廓内；指引线之间不得相交。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查引线端头是否落空/交叉"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "修正指引线。"
+    },
+    {
+      "rule_id": "GB44582-05",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.2-2003",
+        "clause": "",
+        "anchor": "序号与明细一致"
+      },
+      "title": "图面序号应与明细栏一一对应",
+      "requirement": "装配图上标注的序号应与明细栏的序号与数量完全一致，不得多标/漏标。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "核对序号与明细栏"
+        }
+      },
+      "severity": "B",
+      "level": "hint",
+      "fix": "核对并补齐。"
+    },
+    {
+      "rule_id": "GB44572-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.2-2003",
+        "clause": "",
+        "anchor": "指引线"
+      },
+      "title": "指引线不应相交，且尽量短",
+      "requirement": "指引线用细实线，末端指到被注要素；指引线之间不得相交，应尽量短。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查引线是否交叉"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "重排指引线。"
+    },
+    {
+      "rule_id": "GB44572-02",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.2-2003",
+        "clause": "",
+        "anchor": "指引线端头"
+      },
+      "title": "指引线末端应加圆点或箭头",
+      "requirement": "指引线末端应加圆点（指表面）或箭头（指线/轮廓）；一端×直径 4臂 的分支指引线可以共用。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查端头是否规范"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补圆点/箭头。"
+    },
+    {
+      "rule_id": "GB44572-03",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4457.2-2003",
+        "clause": "",
+        "anchor": "基准线"
+      },
+      "title": "基准线应与指引线区分并符合标准",
+      "requirement": "基准线用粗实线或细实线，一般用于引出注释表达，并不得与轮廓线混淆。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查基准线用法"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准修正。"
+    },
+    {
+      "rule_id": "GB19096-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 19096-2003",
+        "clause": "",
+        "anchor": "未定义形状边"
+      },
+      "title": "未定义形状边的注法应符合标准",
+      "requirement": "对边缘有要求时（去毛刺、不可去毛刺、锐边等）应用标准规定的边缘符号标注（如 +、-、± 或煲注）。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查边缘注法是否存在"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准加边缘标注。"
+    },
+    {
+      "rule_id": "GB24739-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 24739-2009",
+        "clause": "",
+        "anchor": "倾斜结构"
+      },
+      "title": "倾斜结构应用标准规定画法表示",
+      "requirement": "机件上的倾斜结构（如挡面、斜孔）应用旋转画出的真实形状或斜视表示，并注明角度。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查倾斜是否表达清楚"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "补画真实形状或注角度。"
+    },
+    {
+      "rule_id": "GB44583-01",
+      "category": "标注规范",
+      "source": {
+        "type": "gb",
+        "std": "GB/T 4458.3-2013",
+        "clause": "",
+        "anchor": "轴测图"
+      },
+      "title": "轴测图应按标准轴测投影绘制",
+      "requirement": "需要表达立体形状时，可用正等轴测图、斜二轴测图等标准轴测图画法，轴向伸缩系数按标准。",
+      "applies": [
+        "dxf",
+        "pdf"
+      ],
+      "check": {
+        "kind": "manual",
+        "params": {
+          "hint": "查轴测图是否合用"
+        }
+      },
+      "severity": "C",
+      "level": "hint",
+      "fix": "按标准轴测画法重画。"
+    }
+  ]
+}
